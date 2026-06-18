@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>工科人才流失风险预测器</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Engineering Talent Retention</p>
+      <h1>工科人才流失风险预测器</h1>
+      <p>输入当前学生的专业背景、培养体验、就业信心、职业规划和外部支持感知，系统将基于既有问卷数据估算其“未来可能放弃当前工科领域”的风险水平，并给出主要影响因素。</p>
+      <div class="meta-row">
+        <span>模型：<strong id="modelType">-</strong></span>
+        <span>训练样本：<strong id="sampleN">-</strong></span>
+        <span>样本风险率：<strong id="riskRate">-</strong></span>
+        <span>AUC：<strong id="auc">-</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <form class="panel form-panel" id="riskForm">
+      <section>
+        <h2>一、学生基本情况</h2>
+        <div class="grid">
+          <label>专业
+            <select id="major">
+              <option value="vehicle">车辆工程</option>
+              <option value="ai">人工智能</option>
+            </select>
+          </label>
+          <label>学历
+            <select id="degree">
+              <option value="master">硕士</option>
+              <option value="phd">博士</option>
+            </select>
+          </label>
+          <label>院校层次
+            <select id="school">
+              <option value="985">985高校</option>
+              <option value="211">211高校</option>
+              <option value="regular">普通本科高校</option>
+            </select>
+          </label>
+          <label>年级
+            <select id="grade">
+              <option value="1">研一/博一</option>
+              <option value="2">研二/博二</option>
+              <option value="3">研三/博三</option>
+              <option value="4">博四及以上</option>
+            </select>
+          </label>
+          <label>培养类型
+            <select id="training">
+              <option value="academic">学硕</option>
+              <option value="professional">专硕</option>
+              <option value="phd">博士</option>
+            </select>
+          </label>
+          <label>专业实习经历
+            <select id="internship">
+              <option value="no">无</option>
+              <option value="yes">有</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section>
+        <h2>二、高校培养匹配度</h2>
+        <div class="slider-grid" data-group="cultivation"></div>
+      </section>
+
+      <section>
+        <h2>三、就业信心</h2>
+        <div class="slider-grid" data-group="confidence"></div>
+      </section>
+
+      <section>
+        <h2>四、职业规划清晰度</h2>
+        <div class="slider-grid" data-group="planning"></div>
+      </section>
+
+      <section>
+        <h2>五、企业支持与政策环境</h2>
+        <div class="slider-grid" data-group="support"></div>
+      </section>
+    </form>
+
+    <aside class="result-col">
+      <article class="panel result-panel">
+        <h2>预测结果</h2>
+        <div class="gauge">
+          <svg viewBox="0 0 220 130" aria-label="风险仪表盘">
+            <path d="M30 110 A80 80 0 0 1 190 110" class="gauge-bg" />
+            <path d="M30 110 A80 80 0 0 1 190 110" class="gauge-val" id="gaugeVal" />
+            <line x1="110" y1="110" x2="110" y2="42" id="needle" />
+            <circle cx="110" cy="110" r="5" />
+          </svg>
+          <strong id="riskProb">-</strong>
+          <span id="riskLevel">-</span>
+        </div>
+        <p id="riskText" class="result-text"></p>
+      </article>
+
+      <article class="panel">
+        <h2>主要影响因素</h2>
+        <div id="drivers" class="drivers"></div>
+      </article>
+
+      <article class="panel">
+        <h2>干预建议</h2>
+        <ul id="actions" class="actions"></ul>
+      </article>
+
+      <article class="panel note">
+        <h2>使用边界</h2>
+        <p>该工具用于教学汇报和风险预警演示。由于样本量有限、数据来自横截面问卷，结果不能作为对单个学生去留的确定判断，也不应替代导师访谈、职业咨询和实际就业环境评估。</p>
+      </article>
+    </aside>
+  </main>
+
+  <section class="panel model-panel">
+    <h2>模型说明</h2>
+    <div class="model-grid">
+      <div>
+        <h3>目标变量</h3>
+        <p>是否“未来可能放弃当前工科领域”。选项被编码为：可能放弃 = 1，计划继续从事当前工科领域 = 0。</p>
+      </div>
+      <div>
+        <h3>输入变量</h3>
+        <p>包括专业、学历、院校层次、年级、培养类型、实习经历，以及培养匹配度、就业信心、职业规划、企业支持和政策满意度五类指数。</p>
+      </div>
+      <div>
+        <h3>输出方式</h3>
+        <p>系统输出风险概率、风险等级、主要推高/降低风险的因素，以及对应的高校、企业、政策和个人干预建议。</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="model.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
